@@ -77,3 +77,5 @@ python scripts/package.py
 默认启用全部功能和 Fast 加载，双文件输出在 `sd/ra-fc-eye/`，完整版压缩包输出在 `dist/`。普通构建使用 Python 标准库。开发用模块开关、ARM／C 源码修改和测试命令见[构建说明](docs/构建说明.md)。
 
 源码包含 RA／FC 界面与成像接点、原厂眼搜索优化 C 代码、SD 加载和打包工具。来源与许可见 [UPSTREAM.md](UPSTREAM.md)、[资源来源](assets/README.md)及 [LICENSE](LICENSE)；版本变化见 [CHANGELOG.md](CHANGELOG.md)。
+
+要从自己的原厂 DAT 核对 4K 采集缓冲和 4:3 取景模式，见[视频读出与采集缓冲](docs/视频读出与采集缓冲.md)。
