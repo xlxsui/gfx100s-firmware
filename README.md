@@ -42,3 +42,5 @@
 [v34 构建说明](docs/v34.md#构建与验证) · [XP4 人脸检测](https://github.com/xlxsui/fuji-xp4-face) · [Open Gate 视频研究](research/video/README.md) · [上游与许可](UPSTREAM.md)
 
 感谢 [@DearShokaku](https://github.com/DearShokaku) 在 [PR #1](https://github.com/xlxsui/gfx100s-firmware/pull/1) 中提供视频读出、RAW 缓冲和 ISP 到录像器的离线核验工具与测试，为 4:3 Open Gate 研究提供了可复现的依据。感谢 [FujiMod](https://github.com/justjake/fujimod) 的 SD 快速启动工作和 [moeKiwiSAMA](https://github.com/moeKiwiSAMA/gfx100s-emulator) 的 GFX100S 模拟器。
+
+[AF5 RC1 可选模块、构建与对照结果](docs/AF5-RC1.md) · [PR #5 数码裁切和 R2 Lite 研究](docs/数码裁切与V1.8人眼优化.md)
