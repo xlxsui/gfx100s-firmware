@@ -24,7 +24,10 @@ from unicorn.arm_const import (
     UC_ARM_REG_SP,
 )
 
-from patch_v194 import OSD_STUBS
+if __package__:
+    from .patch_v194 import OSD_STUBS
+else:
+    from patch_v194 import OSD_STUBS
 
 BX_LR = struct.pack('<I', 0xE12FFF1E)
 
@@ -41,6 +44,12 @@ def run_rsz_case(trial: bytes, cmos_mode: int, guide_off: int, osd_frame: int, r
     mu.mem_write(0x00860000, bytes(trial[0x00860000:0x00880000]))
     mu.mem_write(0x02290000, bytes(trial[0x02290000:0x022B0000]))
     mu.mem_write(0x02730000, bytes(trial[0x02730000:0x02740000]))
+    # R15 的视频尺寸分派读取当前录像配置。零初值表示普通视频规格。
+    mu.mem_map(0x01A20000, 0x30000)
+    mu.mem_map(0x025B0000, 0x10000)
+    mu.mem_write(0x025B0000, trial[0x025B0000:0x025C0000])
+    mu.mem_map(0x00880000, 0x10000)
+    mu.mem_write(0x00880000, trial[0x00880000:0x00890000])
     for stub in (0x012BA1B4, 0x0229D374, 0x0229E3C8):
         mu.mem_write(stub, BX_LR)
 

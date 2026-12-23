@@ -1,6 +1,7 @@
 """GFX100S R15 的 AF5 可选构建。仅操作未压缩的派生 RAM 镜像。"""
 from pathlib import Path
 import argparse,subprocess,struct,json,sys
+from tempfile import TemporaryDirectory
 from compile import elf_image
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
@@ -29,15 +30,28 @@ def install(image,folder,clang):
         struct.pack_into('<I',image,site,value)
         hooks.append(dict(address=site,old_bytes=old,new_bytes=image[site:site+4].hex(),target=dest))
     return dict(name='af5-rc1',regions=regions,hooks=hooks)
+def install_crop(image, clang):
+    """只接入三档裁切，在合成镜像上执行 ARM 回归，沿用 AF5 的检测路径。"""
+    from digital_crop.patch_v194 import patch_v194_crop
+    from digital_crop.verify_v194 import verify_all
+    with TemporaryDirectory() as tmp:
+        crop = patch_v194_crop(Path(clang), Path(tmp), image, bytes(image))
+    verify_all(bytes(image))
+    return crop
+
 def main():
     """选择原有完整功能镜像，在新目录输出 Fast 启动文件。"""
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('source',type=Path);parser.add_argument('output',type=Path)
     parser.add_argument('--clang',default='clang')
+    parser.add_argument('--digital-crop',action='store_true',help='加入三档机内裁切，复用景深预览和构图辅助线')
     args=parser.parse_args()
     if args.source.resolve()==args.output.resolve():raise ValueError('请使用独立的输出目录')
     image=bytearray((args.source/'ffboot.bin').read_bytes())
     module=install(image,args.output,args.clang)
+    if args.digital_crop:
+        module['digital_crop']=install_crop(image,args.clang)
+        module['name']='af5-rc2-crop'
     init=bytearray((args.source/'ffinit.bin').read_bytes())
     struct.pack_into('<I',init,0x478c,0x0a300000)
     config=json.loads((ROOT/'configs/gfx100s-2.13.json').read_text('utf8'))
