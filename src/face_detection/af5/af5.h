@@ -6,7 +6,7 @@ typedef struct {
     Face5 box,prev,pending;
     int patch[49],check[49];
     unsigned char bank[2496];
-    signed char input[1024],a[2048],b[1200];
+    signed char input[1024],a[2048] __attribute__((aligned(4))),b[1200] __attribute__((aligned(4)));
 } Af5;
 typedef int (*Eye5)(const unsigned char *,Face5);
 /* 当前帧独立中心回归，输出定点分数和还原后的框。 */

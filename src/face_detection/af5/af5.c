@@ -1,6 +1,13 @@
 /* AF5-RC1：局部人脸热图、独立双尺度分类与亮度模板接管。 */
 #include "af5.h"
+/* ARMv7-A 使用四路点积，其余平台保留标量实现。 */
+#if defined(__arm__) && defined(__ARM_FEATURE_DSP) && !defined(AF5_SCALAR)
+#include "direct.h"
+#include "network_fast.inc"
+#define net net_fast
+#else
 #include "network.inc"
+#endif
 #include "heat.inc"
 
 /* 读取 YYUV 像素对中的亮度。 */
