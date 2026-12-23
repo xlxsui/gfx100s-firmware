@@ -29,7 +29,7 @@ def install(image,folder,clang):
         value=(0xeb000000 if link else 0xea000000)|(((dest-site-8)//4)&0xffffff)
         struct.pack_into('<I',image,site,value)
         hooks.append(dict(address=site,old_bytes=old,new_bytes=image[site:site+4].hex(),target=dest))
-    return dict(name='af5-rc3',regions=regions,hooks=hooks)
+    return dict(name='af5-rc4',regions=regions,hooks=hooks)
 def install_crop(image, clang):
     """只接入三档裁切，在合成镜像上执行 ARM 回归，沿用 AF5 的检测路径。"""
     from digital_crop.patch_v194 import patch_v194_crop
@@ -51,7 +51,7 @@ def main():
     module=install(image,args.output,args.clang)
     if args.digital_crop:
         module['digital_crop']=install_crop(image,args.clang)
-        module['name']='af5-rc3-crop'
+        module['name']='af5-rc4-crop'
     init=bytearray((args.source/'ffinit.bin').read_bytes())
     struct.pack_into('<I',init,0x478c,0x0a300000)
     config=json.loads((ROOT/'configs/gfx100s-2.13.json').read_text('utf8'))

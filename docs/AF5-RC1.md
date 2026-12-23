@@ -1,7 +1,13 @@
-# GFX100S AF5 RC3 与可选三档裁切 · 可选 SD 模块
+# GFX100S AF5 RC4 与可选三档裁切 · 可选 SD 模块
 
 基于 R15 Open Gate Movie 完整功能版，保留 RA、FC、原有视频规格、第四窗、tracking19 和原厂镜头控制。RC2 可选接入 PR #5 的裁切模块，独立 HDR 补丁仍保留为研究路径。其原始 R2 脚本使用的 0x008A0000 属于字体加载区，AF5 另行分配代码和常量。
 
+
+## AF5 RC4 动态接续
+
+采用 irves3h 在 [XP4 PR #2](https://github.com/xlxsui/fuji-xp4-face/pull/2) 提出的二维网格与尺度搜索。RC4 在原生丢框且模板变化时分级搜索，保留 RC3 的独立补搜时序。重复坐标暂停更新模板，低纹理遮挡结束时最多精搜一次，超过 24 轮后停止接续。PR 原始全网格和周期重启方案保存在合并历史中。
+
+六线程 ARM 回放对照 RC3，340 张综合图命中 324 张、84 张侧脸命中 45 张，均持平。基准视频命中帧从 1055 增至 1064。22 段实拍视频按参考框 IoU 至少 0.3 统计，682 个有参考脸的采样帧中从 207 增至 246，AF5 单次平均回放耗时从 0.407 ms 增至 0.419 ms。
 
 ## AF5 RC3 中心网络
 
@@ -22,7 +28,7 @@ Cortex-A7、Clang -Os 的 ARM 指令回放中，128 窗单次中心预测从 1,3
 ~~~powershell
 python -m pip install -r requirements-dev.txt
 python scripts/build_af5.py <R15原生目录>/selected sd/af5 --clang clang
-python scripts/build_af5.py <R15原生目录>/selected sd/af5-rc3-crop --digital-crop --clang clang
+python scripts/build_af5.py <R15原生目录>/selected sd/af5-rc4-crop --digital-crop --clang clang
 $env:AF5_CLANG = 'clang'
 python -m unittest discover -s tests
 ~~~

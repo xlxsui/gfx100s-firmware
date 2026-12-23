@@ -4,6 +4,7 @@ typedef struct { int x,y,w,h; } Face5;
 typedef struct {
     int age,ax,ay,seen,locked,until,start,near,used,probe,attempt;
     Face5 box,prev,pending;
+    int valid,contrast,miss,tries,still;
     int patch[49],check[49];
     unsigned char bank[2496];
     signed char input[1024],a[2048] __attribute__((aligned(4))),b[1200] __attribute__((aligned(4)));
