@@ -1,0 +1,1344 @@
+{
+  "after_hotswap": {
+    "proto_ver": 3,
+    "build_tag": "v0.7.1",
+    "active_slot": "B",
+    "active_slot_idx": 1,
+    "generation": 6,
+    "wifi_mode": "STA",
+    "batt_soc_pct": 78,
+    "batt_temp_c": 26,
+    "usbc_pd": true,
+    "ui_mode": 3,
+    "sys_mode": 1,
+    "ota_sessions": 3852,
+    "ota_hotswaps": 5,
+    "ota_sd_writes": 0,
+    "ota_last_err": "OK",
+    "sdlog_bytes": 71288,
+    "uptime_sec": 9320.45,
+    "abm1_valid": true,
+    "abm1_commits": 5,
+    "lcdc1_hits": 0,
+    "dlog_write_seq": 25238,
+    "dlog_fault_count": 0,
+    "wifi_log": {
+      "head": 25238,
+      "cursor": 16297,
+      "pending": 0,
+      "log_failures": 0,
+      "log_rc": 0,
+      "drive": 0,
+      "retries_low8": 0,
+      "overwritten_low8": 0,
+      "producer_drops": 1,
+      "events": [
+        {
+          "seq": 25174,
+          "stage": "0x7b",
+          "tag": 11613,
+          "index": 1,
+          "handle": 405800364,
+          "sample": null
+        },
+        {
+          "seq": 25175,
+          "stage": "0x7b",
+          "tag": 11613,
+          "index": 2,
+          "recmvr": 0,
+          "sample": null
+        },
+        {
+          "seq": 25176,
+          "stage": "0x7b",
+          "tag": 11613,
+          "index": 3,
+          "deadline": 0,
+          "sample": null
+        },
+        {
+          "seq": 25177,
+          "stage": "0x76",
+          "worker": "BG",
+          "tick": 929117,
+          "exit": true,
+          "frozen": false,
+          "state": "CONNECTED"
+        },
+        {
+          "seq": 25180,
+          "stage": "0x7d",
+          "generation": 2,
+          "reason": "OK",
+          "path": "BG",
+          "bound": "BG",
+          "phase": "poll",
+          "up": true,
+          "mode": "STA",
+          "status": [
+            "active",
+            "linked",
+            "L2",
+            "handle",
+            "validated"
+          ]
+        },
+        {
+          "seq": 25185,
+          "stage": "0x76",
+          "worker": "OTA",
+          "tick": 930061,
+          "exit": false,
+          "frozen": false
+        },
+        {
+          "seq": 25186,
+          "stage": "0x7f",
+          "boot": "BT1",
+          "version": 0
+        },
+        {
+          "seq": 25187,
+          "stage": "0x7e",
+          "head": 25187,
+          "cursor": 16297
+        },
+        {
+          "seq": 25188,
+          "stage": "0x76",
+          "worker": "OTA",
+          "tick": 930061,
+          "exit": true,
+          "frozen": false,
+          "flush": "OK",
+          "drive": 0
+        },
+        {
+          "seq": 25190,
+          "stage": "0x76",
+          "worker": "BG",
+          "tick": 930139,
+          "exit": false,
+          "frozen": false
+        },
+        {
+          "seq": 25191,
+          "stage": "0x77",
+          "tag": 12635,
+          "state": "CONNECTED",
+          "reason": "OK",
+          "mask": 0,
+          "blockers": [],
+          "sample": 25191
+        },
+        {
+          "seq": 25192,
+          "stage": "0x78",
+          "tag": 12635,
+          "index": 0,
+          "ready": 1,
+          "tether": 0,
+          "pcss": 0,
+          "mobile": 0,
+          "sample": 25191
+        },
+        {
+          "seq": 25193,
+          "stage": "0x78",
+          "tag": 12635,
+          "index": 1,
+          "ui": 3,
+          "next_ui": 0,
+          "drive": 0,
+          "dmex": 0,
+          "sample": 25191
+        },
+        {
+          "seq": 25194,
+          "stage": "0x79",
+          "tag": 12635,
+          "index": 0,
+          "interval": 31,
+          "netdrv": 0,
+          "usb_mode": 0,
+          "usb_link": 3,
+          "sample": 25191
+        },
+        {
+          "seq": 25195,
+          "stage": "0x79",
+          "tag": 12635,
+          "index": 1,
+          "owner_word": 0,
+          "sample": 25191
+        },
+        {
+          "seq": 25196,
+          "stage": "0x7a",
+          "tag": 12635,
+          "index": 0,
+          "media": 0,
+          "slots": 1,
+          "screen": 258,
+          "busy": [],
+          "sample": 25191
+        },
+        {
+          "seq": 25197,
+          "stage": "0x7a",
+          "tag": 12635,
+          "index": 1,
+          "menu": 0,
+          "sleep": 0,
+          "mtp": 0,
+          "battery": 78,
+          "sample": 25191
+        },
+        {
+          "seq": 25198,
+          "stage": "0x7a",
+          "tag": 12635,
+          "index": 2,
+          "vbus": true,
+          "charging": 1,
+          "gauge_valid": 1,
+          "burst": 0,
+          "vbus_raw": 17,
+          "sample": 25191
+        },
+        {
+          "seq": 25199,
+          "stage": "0x7b",
+          "tag": 12635,
+          "index": 0,
+          "control": [
+            "owned",
+            "valid",
+            "socket"
+          ],
+          "sample": 25191
+        },
+        {
+          "seq": 25200,
+          "stage": "0x7b",
+          "tag": 12635,
+          "index": 1,
+          "handle": 405800364,
+          "sample": 25191
+        },
+        {
+          "seq": 25201,
+          "stage": "0x7b",
+          "tag": 12635,
+          "index": 2,
+          "recmvr": 0,
+          "sample": 25191
+        },
+        {
+          "seq": 25202,
+          "stage": "0x7b",
+          "tag": 12635,
+          "index": 3,
+          "deadline": 0,
+          "sample": 25191
+        },
+        {
+          "seq": 25203,
+          "stage": "0x76",
+          "worker": "BG",
+          "tick": 930139,
+          "exit": true,
+          "frozen": false,
+          "state": "CONNECTED"
+        },
+        {
+          "seq": 25207,
+          "stage": "0x7d",
+          "generation": 2,
+          "reason": "OK",
+          "path": "BG",
+          "bound": "BG",
+          "phase": "poll",
+          "up": true,
+          "mode": "STA",
+          "status": [
+            "active",
+            "linked",
+            "L2",
+            "handle",
+            "validated"
+          ]
+        },
+        {
+          "seq": 25212,
+          "stage": "0x76",
+          "worker": "OTA",
+          "tick": 931064,
+          "exit": false,
+          "frozen": false
+        },
+        {
+          "seq": 25213,
+          "stage": "0x7f",
+          "boot": "BT1",
+          "version": 0
+        },
+        {
+          "seq": 25214,
+          "stage": "0x7e",
+          "head": 25214,
+          "cursor": 16297
+        },
+        {
+          "seq": 25215,
+          "stage": "0x76",
+          "worker": "OTA",
+          "tick": 931064,
+          "exit": true,
+          "frozen": false,
+          "flush": "OK",
+          "drive": 0
+        },
+        {
+          "seq": 25216,
+          "stage": "0x76",
+          "worker": "BG",
+          "tick": 931156,
+          "exit": false,
+          "frozen": false
+        },
+        {
+          "seq": 25217,
+          "stage": "0x77",
+          "tag": 13652,
+          "state": "CONNECTED",
+          "reason": "OK",
+          "mask": 0,
+          "blockers": [],
+          "sample": 25217
+        },
+        {
+          "seq": 25218,
+          "stage": "0x78",
+          "tag": 13652,
+          "index": 0,
+          "ready": 1,
+          "tether": 0,
+          "pcss": 0,
+          "mobile": 0,
+          "sample": 25217
+        },
+        {
+          "seq": 25219,
+          "stage": "0x78",
+          "tag": 13652,
+          "index": 1,
+          "ui": 3,
+          "next_ui": 0,
+          "drive": 0,
+          "dmex": 0,
+          "sample": 25217
+        },
+        {
+          "seq": 25220,
+          "stage": "0x79",
+          "tag": 13652,
+          "index": 0,
+          "interval": 31,
+          "netdrv": 0,
+          "usb_mode": 0,
+          "usb_link": 3,
+          "sample": 25217
+        },
+        {
+          "seq": 25221,
+          "stage": "0x79",
+          "tag": 13652,
+          "index": 1,
+          "owner_word": 0,
+          "sample": 25217
+        },
+        {
+          "seq": 25222,
+          "stage": "0x7a",
+          "tag": 13652,
+          "index": 0,
+          "media": 0,
+          "slots": 1,
+          "screen": 258,
+          "busy": [],
+          "sample": 25217
+        },
+        {
+          "seq": 25223,
+          "stage": "0x7a",
+          "tag": 13652,
+          "index": 1,
+          "menu": 0,
+          "sleep": 0,
+          "mtp": 0,
+          "battery": 78,
+          "sample": 25217
+        },
+        {
+          "seq": 25224,
+          "stage": "0x7a",
+          "tag": 13652,
+          "index": 2,
+          "vbus": true,
+          "charging": 1,
+          "gauge_valid": 1,
+          "burst": 0,
+          "vbus_raw": 17,
+          "sample": 25217
+        },
+        {
+          "seq": 25225,
+          "stage": "0x7b",
+          "tag": 13652,
+          "index": 0,
+          "control": [
+            "owned",
+            "valid"
+          ],
+          "sample": 25217
+        },
+        {
+          "seq": 25226,
+          "stage": "0x7b",
+          "tag": 13652,
+          "index": 1,
+          "handle": 405800364,
+          "sample": 25217
+        },
+        {
+          "seq": 25227,
+          "stage": "0x7b",
+          "tag": 13652,
+          "index": 2,
+          "recmvr": 0,
+          "sample": 25217
+        },
+        {
+          "seq": 25228,
+          "stage": "0x7b",
+          "tag": 13652,
+          "index": 3,
+          "deadline": 0,
+          "sample": 25217
+        },
+        {
+          "seq": 25229,
+          "stage": "0x76",
+          "worker": "BG",
+          "tick": 931156,
+          "exit": true,
+          "frozen": false,
+          "state": "CONNECTED"
+        },
+        {
+          "seq": 25234,
+          "stage": "0x7d",
+          "generation": 2,
+          "reason": "OK",
+          "path": "BG",
+          "bound": "BG",
+          "phase": "poll",
+          "up": true,
+          "mode": "STA",
+          "status": [
+            "active",
+            "linked",
+            "L2",
+            "handle",
+            "validated"
+          ]
+        }
+      ]
+    },
+    "dlog_recent": [
+      {
+        "seq": 25214,
+        "stage": "0x7e",
+        "arg0": "0x0000627e",
+        "arg1": "0x00003fa9"
+      },
+      {
+        "seq": 25215,
+        "stage": "0x76",
+        "arg0": "0x000e34f8",
+        "arg1": "0x000001ca"
+      },
+      {
+        "seq": 25216,
+        "stage": "0x76",
+        "arg0": "0x000e3554",
+        "arg1": "0x000000cb"
+      },
+      {
+        "seq": 25217,
+        "stage": "0x77",
+        "arg0": "0x35540002",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25218,
+        "stage": "0x78",
+        "arg0": "0x35540000",
+        "arg1": "0x00000001"
+      },
+      {
+        "seq": 25219,
+        "stage": "0x78",
+        "arg0": "0x35540001",
+        "arg1": "0x00000003"
+      },
+      {
+        "seq": 25220,
+        "stage": "0x79",
+        "arg0": "0x35540000",
+        "arg1": "0x0300001f"
+      },
+      {
+        "seq": 25221,
+        "stage": "0x79",
+        "arg0": "0x35540001",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25222,
+        "stage": "0x7a",
+        "arg0": "0x35540000",
+        "arg1": "0x01020200"
+      },
+      {
+        "seq": 25223,
+        "stage": "0x7a",
+        "arg0": "0x35540001",
+        "arg1": "0x4e000000"
+      },
+      {
+        "seq": 25224,
+        "stage": "0x7a",
+        "arg0": "0x35540002",
+        "arg1": "0x00010111"
+      },
+      {
+        "seq": 25225,
+        "stage": "0x7b",
+        "arg0": "0x35540000",
+        "arg1": "0x00000210"
+      },
+      {
+        "seq": 25226,
+        "stage": "0x7b",
+        "arg0": "0x35540001",
+        "arg1": "0x183005ac"
+      },
+      {
+        "seq": 25227,
+        "stage": "0x7b",
+        "arg0": "0x35540002",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25228,
+        "stage": "0x7b",
+        "arg0": "0x35540003",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25229,
+        "stage": "0x76",
+        "arg0": "0x000e3554",
+        "arg1": "0x000201cb"
+      },
+      {
+        "seq": 25230,
+        "stage": "0x47",
+        "arg0": "0x00000006",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25231,
+        "stage": "0x48",
+        "arg0": "0x00060000",
+        "arg1": "0x00000f0a"
+      },
+      {
+        "seq": 25232,
+        "stage": "0x47",
+        "arg0": "0x00000007",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25233,
+        "stage": "0x48",
+        "arg0": "0x00060000",
+        "arg1": "0x00000f0b"
+      },
+      {
+        "seq": 25234,
+        "stage": "0x7d",
+        "arg0": "0x00000002",
+        "arg1": "0x1f501100"
+      },
+      {
+        "seq": 25235,
+        "stage": "0x47",
+        "arg0": "0x00000008",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25236,
+        "stage": "0x48",
+        "arg0": "0x00060000",
+        "arg1": "0x00000f0c"
+      },
+      {
+        "seq": 25237,
+        "stage": "0x47",
+        "arg0": "0x00000009",
+        "arg1": "0x00000000"
+      }
+    ],
+    "crash": null
+  },
+  "tests": {
+    "desk_off": {
+      "magic": 827083080,
+      "test_id": 124470,
+      "op": 6,
+      "status": 0,
+      "done_steps": 1,
+      "elapsed_ms": 117,
+      "min_us": 136,
+      "p50_us": 136,
+      "p95_us": 136,
+      "max_us": 136,
+      "die_c_x10": 583,
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "play_fwd_12x_100ms": {
+      "magic": 827083080,
+      "test_id": 124471,
+      "op": 1,
+      "status": 0,
+      "done_steps": 12,
+      "elapsed_ms": 3286,
+      "min_us": 102041,
+      "p50_us": 120407,
+      "p95_us": 161267,
+      "max_us": 161267,
+      "die_c_x10": 570,
+      "aux": [
+        768,
+        1,
+        13,
+        12,
+        11799552
+      ]
+    },
+    "play_rev_12x_80ms": {
+      "magic": 827083080,
+      "test_id": 124472,
+      "op": 1,
+      "status": 0,
+      "done_steps": 12,
+      "elapsed_ms": 1675,
+      "min_us": 90367,
+      "p50_us": 107141,
+      "p95_us": 114689,
+      "max_us": 114689,
+      "die_c_x10": 570,
+      "aux": [
+        768,
+        0,
+        12,
+        12,
+        11799552
+      ]
+    },
+    "play_diag_12x_100ms": {
+      "magic": 827083080,
+      "test_id": 124473,
+      "op": 1,
+      "status": 0,
+      "done_steps": 12,
+      "elapsed_ms": 1959,
+      "min_us": 90982,
+      "p50_us": 102479,
+      "p95_us": 112077,
+      "max_us": 112077,
+      "die_c_x10": 568,
+      "aux": [
+        738197504,
+        100831232,
+        2418904377,
+        1172049824,
+        6000000
+      ]
+    },
+    "play_retrec_6x_100ms": {
+      "magic": 827083080,
+      "test_id": 124474,
+      "op": 1,
+      "status": 0,
+      "done_steps": 6,
+      "elapsed_ms": 1194,
+      "min_us": 130373,
+      "p50_us": 151175,
+      "p95_us": 160686,
+      "max_us": 160686,
+      "die_c_x10": 570,
+      "aux": [
+        768,
+        0,
+        6,
+        6,
+        11799552
+      ]
+    },
+    "afc_5x": {
+      "magic": 827083080,
+      "test_id": 124475,
+      "op": 2,
+      "status": 0,
+      "done_steps": 5,
+      "elapsed_ms": 6838,
+      "min_us": 2066,
+      "p50_us": 22497,
+      "p95_us": 66140,
+      "max_us": 66140,
+      "die_c_x10": 586,
+      "aux": [
+        0,
+        5,
+        5,
+        0,
+        0
+      ]
+    },
+    "desk_af18": {
+      "magic": 827083080,
+      "test_id": 124476,
+      "op": 6,
+      "status": 0,
+      "done_steps": 1,
+      "elapsed_ms": 0,
+      "min_us": 0,
+      "p50_us": 0,
+      "p95_us": 0,
+      "max_us": 0,
+      "die_c_x10": 0,
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "desk_af10": {
+      "magic": 827083080,
+      "test_id": 124477,
+      "op": 6,
+      "status": 0,
+      "done_steps": 1,
+      "elapsed_ms": 0,
+      "min_us": 0,
+      "p50_us": 0,
+      "p95_us": 0,
+      "max_us": 0,
+      "die_c_x10": 0,
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        27
+      ]
+    },
+    "park_desk_on": {
+      "magic": 827083080,
+      "test_id": 124478,
+      "op": 6,
+      "status": 0,
+      "done_steps": 1,
+      "elapsed_ms": 114,
+      "min_us": 0,
+      "p50_us": 0,
+      "p95_us": 0,
+      "max_us": 0,
+      "die_c_x10": 585,
+      "aux": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "final_status": {
+    "proto_ver": 3,
+    "build_tag": "v0.7.1",
+    "active_slot": "B",
+    "active_slot_idx": 1,
+    "generation": 6,
+    "wifi_mode": "STA",
+    "batt_soc_pct": 78,
+    "batt_temp_c": 26,
+    "usbc_pd": true,
+    "ui_mode": 3,
+    "sys_mode": 1,
+    "ota_sessions": 3873,
+    "ota_hotswaps": 5,
+    "ota_sd_writes": 0,
+    "ota_last_err": "OK",
+    "sdlog_bytes": 76570,
+    "uptime_sec": 9352.65,
+    "abm1_valid": true,
+    "abm1_commits": 5,
+    "lcdc1_hits": 0,
+    "dlog_write_seq": 25355,
+    "dlog_fault_count": 0,
+    "wifi_log": {
+      "head": 25355,
+      "cursor": 25338,
+      "pending": 0,
+      "log_failures": 0,
+      "log_rc": 0,
+      "drive": 65,
+      "retries_low8": 0,
+      "overwritten_low8": 198,
+      "producer_drops": 1,
+      "events": [
+        {
+          "seq": 25299,
+          "stage": "0x7d",
+          "generation": 2,
+          "reason": "OK",
+          "path": "BG",
+          "bound": "BG",
+          "phase": "socket",
+          "up": true,
+          "mode": "STA",
+          "status": [
+            "active",
+            "linked",
+            "L2",
+            "handle",
+            "validated"
+          ]
+        },
+        {
+          "seq": 25305,
+          "stage": "0x76",
+          "worker": "OTA",
+          "tick": 934116,
+          "exit": false,
+          "frozen": false
+        },
+        {
+          "seq": 25306,
+          "stage": "0x7f",
+          "boot": "BT1",
+          "version": 0
+        },
+        {
+          "seq": 25307,
+          "stage": "0x7e",
+          "head": 25307,
+          "cursor": 25303
+        },
+        {
+          "seq": 25308,
+          "stage": "0x76",
+          "worker": "OTA",
+          "tick": 934116,
+          "exit": true,
+          "frozen": false,
+          "flush": "OK",
+          "drive": 65
+        },
+        {
+          "seq": 25309,
+          "stage": "0x76",
+          "worker": "BG",
+          "tick": 934194,
+          "exit": false,
+          "frozen": false
+        },
+        {
+          "seq": 25310,
+          "stage": "0x77",
+          "tag": 16690,
+          "state": "CONNECTED",
+          "reason": "OK",
+          "mask": 0,
+          "blockers": [],
+          "sample": 25310
+        },
+        {
+          "seq": 25311,
+          "stage": "0x78",
+          "tag": 16690,
+          "index": 0,
+          "ready": 1,
+          "tether": 0,
+          "pcss": 0,
+          "mobile": 0,
+          "sample": 25310
+        },
+        {
+          "seq": 25312,
+          "stage": "0x78",
+          "tag": 16690,
+          "index": 1,
+          "ui": 3,
+          "next_ui": 0,
+          "drive": 0,
+          "dmex": 0,
+          "sample": 25310
+        },
+        {
+          "seq": 25313,
+          "stage": "0x79",
+          "tag": 16690,
+          "index": 0,
+          "interval": 31,
+          "netdrv": 0,
+          "usb_mode": 0,
+          "usb_link": 3,
+          "sample": 25310
+        },
+        {
+          "seq": 25314,
+          "stage": "0x79",
+          "tag": 16690,
+          "index": 1,
+          "owner_word": 0,
+          "sample": 25310
+        },
+        {
+          "seq": 25315,
+          "stage": "0x7a",
+          "tag": 16690,
+          "index": 0,
+          "media": 0,
+          "slots": 1,
+          "screen": 256,
+          "busy": [],
+          "sample": 25310
+        },
+        {
+          "seq": 25316,
+          "stage": "0x7a",
+          "tag": 16690,
+          "index": 1,
+          "menu": 0,
+          "sleep": 0,
+          "mtp": 0,
+          "battery": 78,
+          "sample": 25310
+        },
+        {
+          "seq": 25317,
+          "stage": "0x7a",
+          "tag": 16690,
+          "index": 2,
+          "vbus": true,
+          "charging": 1,
+          "gauge_valid": 1,
+          "burst": 0,
+          "vbus_raw": 17,
+          "sample": 25310
+        },
+        {
+          "seq": 25318,
+          "stage": "0x7b",
+          "tag": 16690,
+          "index": 0,
+          "control": [
+            "owned",
+            "valid"
+          ],
+          "sample": 25310
+        },
+        {
+          "seq": 25319,
+          "stage": "0x7b",
+          "tag": 16690,
+          "index": 1,
+          "handle": 405800364,
+          "sample": 25310
+        },
+        {
+          "seq": 25320,
+          "stage": "0x7b",
+          "tag": 16690,
+          "index": 2,
+          "recmvr": 0,
+          "sample": 25310
+        },
+        {
+          "seq": 25321,
+          "stage": "0x7b",
+          "tag": 16690,
+          "index": 3,
+          "deadline": 0,
+          "sample": 25310
+        },
+        {
+          "seq": 25322,
+          "stage": "0x76",
+          "worker": "BG",
+          "tick": 934194,
+          "exit": true,
+          "frozen": false,
+          "state": "CONNECTED"
+        },
+        {
+          "seq": 25327,
+          "stage": "0x7d",
+          "generation": 2,
+          "reason": "OK",
+          "path": "BG",
+          "bound": "BG",
+          "phase": "poll",
+          "up": true,
+          "mode": "STA",
+          "status": [
+            "active",
+            "linked",
+            "L2",
+            "handle",
+            "validated"
+          ]
+        },
+        {
+          "seq": 25332,
+          "stage": "0x76",
+          "worker": "OTA",
+          "tick": 935116,
+          "exit": false,
+          "frozen": false
+        },
+        {
+          "seq": 25333,
+          "stage": "0x7f",
+          "boot": "BT1",
+          "version": 0
+        },
+        {
+          "seq": 25336,
+          "stage": "0x7e",
+          "head": 25336,
+          "cursor": 25330
+        },
+        {
+          "seq": 25337,
+          "stage": "0x76",
+          "worker": "OTA",
+          "tick": 935116,
+          "exit": true,
+          "frozen": false,
+          "flush": "OK",
+          "drive": 65
+        },
+        {
+          "seq": 25338,
+          "stage": "0x76",
+          "worker": "BG",
+          "tick": 935197,
+          "exit": false,
+          "frozen": false
+        },
+        {
+          "seq": 25339,
+          "stage": "0x77",
+          "tag": 17693,
+          "state": "CONNECTED",
+          "reason": "OK",
+          "mask": 0,
+          "blockers": [],
+          "sample": 25339
+        },
+        {
+          "seq": 25340,
+          "stage": "0x78",
+          "tag": 17693,
+          "index": 0,
+          "ready": 1,
+          "tether": 0,
+          "pcss": 0,
+          "mobile": 0,
+          "sample": 25339
+        },
+        {
+          "seq": 25341,
+          "stage": "0x78",
+          "tag": 17693,
+          "index": 1,
+          "ui": 3,
+          "next_ui": 0,
+          "drive": 0,
+          "dmex": 0,
+          "sample": 25339
+        },
+        {
+          "seq": 25342,
+          "stage": "0x79",
+          "tag": 17693,
+          "index": 0,
+          "interval": 31,
+          "netdrv": 0,
+          "usb_mode": 0,
+          "usb_link": 3,
+          "sample": 25339
+        },
+        {
+          "seq": 25343,
+          "stage": "0x79",
+          "tag": 17693,
+          "index": 1,
+          "owner_word": 0,
+          "sample": 25339
+        },
+        {
+          "seq": 25344,
+          "stage": "0x7a",
+          "tag": 17693,
+          "index": 0,
+          "media": 0,
+          "slots": 1,
+          "screen": 256,
+          "busy": [],
+          "sample": 25339
+        },
+        {
+          "seq": 25345,
+          "stage": "0x7a",
+          "tag": 17693,
+          "index": 1,
+          "menu": 0,
+          "sleep": 0,
+          "mtp": 0,
+          "battery": 78,
+          "sample": 25339
+        },
+        {
+          "seq": 25346,
+          "stage": "0x7a",
+          "tag": 17693,
+          "index": 2,
+          "vbus": true,
+          "charging": 1,
+          "gauge_valid": 1,
+          "burst": 0,
+          "vbus_raw": 17,
+          "sample": 25339
+        },
+        {
+          "seq": 25347,
+          "stage": "0x7b",
+          "tag": 17693,
+          "index": 0,
+          "control": [
+            "owned",
+            "valid"
+          ],
+          "sample": 25339
+        },
+        {
+          "seq": 25348,
+          "stage": "0x7b",
+          "tag": 17693,
+          "index": 1,
+          "handle": 405800364,
+          "sample": 25339
+        },
+        {
+          "seq": 25349,
+          "stage": "0x7b",
+          "tag": 17693,
+          "index": 2,
+          "recmvr": 0,
+          "sample": 25339
+        },
+        {
+          "seq": 25350,
+          "stage": "0x7b",
+          "tag": 17693,
+          "index": 3,
+          "deadline": 0,
+          "sample": 25339
+        },
+        {
+          "seq": 25351,
+          "stage": "0x76",
+          "worker": "BG",
+          "tick": 935197,
+          "exit": true,
+          "frozen": false,
+          "state": "CONNECTED"
+        }
+      ]
+    },
+    "dlog_recent": [
+      {
+        "seq": 25331,
+        "stage": "0x48",
+        "arg0": "0x00050000",
+        "arg1": "0x00000f1f"
+      },
+      {
+        "seq": 25332,
+        "stage": "0x76",
+        "arg0": "0x000e44cc",
+        "arg1": "0x000000ca"
+      },
+      {
+        "seq": 25333,
+        "stage": "0x7f",
+        "arg0": "0x000e44cc",
+        "arg1": "0x00020000"
+      },
+      {
+        "seq": 25334,
+        "stage": "0x47",
+        "arg0": "0x0000001c",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25335,
+        "stage": "0x48",
+        "arg0": "0x00060000",
+        "arg1": "0x00000f20"
+      },
+      {
+        "seq": 25336,
+        "stage": "0x7e",
+        "arg0": "0x000062f8",
+        "arg1": "0x000062f2"
+      },
+      {
+        "seq": 25337,
+        "stage": "0x76",
+        "arg0": "0x000e44cc",
+        "arg1": "0x410001ca"
+      },
+      {
+        "seq": 25338,
+        "stage": "0x76",
+        "arg0": "0x000e451d",
+        "arg1": "0x000000cb"
+      },
+      {
+        "seq": 25339,
+        "stage": "0x77",
+        "arg0": "0x451d0002",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25340,
+        "stage": "0x78",
+        "arg0": "0x451d0000",
+        "arg1": "0x00000001"
+      },
+      {
+        "seq": 25341,
+        "stage": "0x78",
+        "arg0": "0x451d0001",
+        "arg1": "0x00000003"
+      },
+      {
+        "seq": 25342,
+        "stage": "0x79",
+        "arg0": "0x451d0000",
+        "arg1": "0x0300001f"
+      },
+      {
+        "seq": 25343,
+        "stage": "0x79",
+        "arg0": "0x451d0001",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25344,
+        "stage": "0x7a",
+        "arg0": "0x451d0000",
+        "arg1": "0x01000200"
+      },
+      {
+        "seq": 25345,
+        "stage": "0x7a",
+        "arg0": "0x451d0001",
+        "arg1": "0x4e000000"
+      },
+      {
+        "seq": 25346,
+        "stage": "0x7a",
+        "arg0": "0x451d0002",
+        "arg1": "0x00010111"
+      },
+      {
+        "seq": 25347,
+        "stage": "0x7b",
+        "arg0": "0x451d0000",
+        "arg1": "0x00000210"
+      },
+      {
+        "seq": 25348,
+        "stage": "0x7b",
+        "arg0": "0x451d0001",
+        "arg1": "0x183005ac"
+      },
+      {
+        "seq": 25349,
+        "stage": "0x7b",
+        "arg0": "0x451d0002",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25350,
+        "stage": "0x7b",
+        "arg0": "0x451d0003",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25351,
+        "stage": "0x76",
+        "arg0": "0x000e451d",
+        "arg1": "0x000201cb"
+      },
+      {
+        "seq": 25352,
+        "stage": "0x47",
+        "arg0": "0x0000001d",
+        "arg1": "0x00000000"
+      },
+      {
+        "seq": 25353,
+        "stage": "0x48",
+        "arg0": "0x00050000",
+        "arg1": "0x00000f21"
+      },
+      {
+        "seq": 25354,
+        "stage": "0x47",
+        "arg0": "0x0000001e",
+        "arg1": "0x00000000"
+      }
+    ],
+    "crash": null
+  }
+}

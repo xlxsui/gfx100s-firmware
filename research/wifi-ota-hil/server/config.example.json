@@ -1,0 +1,10 @@
+{
+  "_comment": "Copy to config.json (gitignored) and replace with your own LAN/server IP and random 32-byte hex secret.",
+  "bind_host": "0.0.0.0",
+  "public_host": "192.0.2.10",
+  "gxo_port": 18765,
+  "web_bind_host": "127.0.0.1",
+  "web_port": 18766,
+  "device_secret_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+  "web_token": "REPLACE_WITH_RANDOM_LOCAL_TOKEN"
+}

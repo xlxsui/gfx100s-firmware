@@ -1,0 +1,318 @@
+{
+  "utc": "2026-12-29T11:11:22Z",
+  "tests": {
+    "MENU_AUTO_1S_IS": {
+      "magic": 827083080,
+      "test_id": 432,
+      "op": 5,
+      "status": 0,
+      "done_steps": 1,
+      "elapsed_ms": 60,
+      "min_us": 0,
+      "p50_us": 0,
+      "p95_us": 0,
+      "max_us": 0,
+      "die_c_x10": 566,
+      "aux": [
+        5,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "MENU_AUTO_HDR16": {
+      "magic": 827083080,
+      "test_id": 433,
+      "op": 5,
+      "status": 0,
+      "done_steps": 1,
+      "elapsed_ms": 55,
+      "min_us": 0,
+      "p50_us": 0,
+      "p95_us": 0,
+      "max_us": 0,
+      "die_c_x10": 563,
+      "aux": [
+        6,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "MENU_OFF": {
+      "magic": 827083080,
+      "test_id": 434,
+      "op": 5,
+      "status": 0,
+      "done_steps": 1,
+      "elapsed_ms": 53,
+      "min_us": 0,
+      "p50_us": 0,
+      "p95_us": 0,
+      "max_us": 0,
+      "die_c_x10": 563,
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "es_off_shots": [
+      {
+        "magic": 827083080,
+        "test_id": 437,
+        "op": 3,
+        "status": 0,
+        "done_steps": 1,
+        "elapsed_ms": 3170,
+        "min_us": 2760017,
+        "p50_us": 2760017,
+        "p95_us": 2760017,
+        "max_us": 2760017,
+        "die_c_x10": 590,
+        "aux": [
+          0,
+          0,
+          0,
+          100140384,
+          0
+        ]
+      },
+      {
+        "magic": 827083080,
+        "test_id": 438,
+        "op": 3,
+        "status": 0,
+        "done_steps": 1,
+        "elapsed_ms": 3231,
+        "min_us": 2819933,
+        "p50_us": 2819933,
+        "p95_us": 2819933,
+        "max_us": 2819933,
+        "die_c_x10": 593,
+        "aux": [
+          0,
+          0,
+          0,
+          100140384,
+          0
+        ]
+      },
+      {
+        "magic": 827083080,
+        "test_id": 439,
+        "op": 3,
+        "status": 0,
+        "done_steps": 1,
+        "elapsed_ms": 3175,
+        "min_us": 2759993,
+        "p50_us": 2759993,
+        "p95_us": 2759993,
+        "max_us": 2759993,
+        "die_c_x10": 597,
+        "aux": [
+          0,
+          0,
+          0,
+          100140384,
+          0
+        ]
+      }
+    ],
+    "telem_after_stock": {
+      "magic": 827083080,
+      "test_id": 440,
+      "op": 6,
+      "status": 0,
+      "done_steps": 1,
+      "elapsed_ms": 0,
+      "min_us": 0,
+      "p50_us": 0,
+      "p95_us": 0,
+      "max_us": 0,
+      "die_c_x10": 0,
+      "aux": [
+        0,
+        0,
+        1,
+        0,
+        3
+      ]
+    },
+    "es_on_shots": [
+      {
+        "magic": 827083080,
+        "test_id": 442,
+        "op": 3,
+        "status": 0,
+        "done_steps": 1,
+        "elapsed_ms": 3240,
+        "min_us": 2819931,
+        "p50_us": 2819931,
+        "p95_us": 2819931,
+        "max_us": 2819931,
+        "die_c_x10": 597,
+        "aux": [
+          0,
+          0,
+          0,
+          100140384,
+          0
+        ]
+      },
+      {
+        "magic": 827083080,
+        "test_id": 443,
+        "op": 3,
+        "status": 0,
+        "done_steps": 1,
+        "elapsed_ms": 3174,
+        "min_us": 2819998,
+        "p50_us": 2819998,
+        "p95_us": 2819998,
+        "max_us": 2819998,
+        "die_c_x10": 600,
+        "aux": [
+          0,
+          0,
+          0,
+          100140384,
+          0
+        ]
+      },
+      {
+        "magic": 827083080,
+        "test_id": 444,
+        "op": 3,
+        "status": 0,
+        "done_steps": 1,
+        "elapsed_ms": 3235,
+        "min_us": 2820079,
+        "p50_us": 2820079,
+        "p95_us": 2820079,
+        "max_us": 2820079,
+        "die_c_x10": 602,
+        "aux": [
+          0,
+          0,
+          0,
+          100140384,
+          0
+        ]
+      }
+    ],
+    "telem_after_fast": {
+      "magic": 827083080,
+      "test_id": 445,
+      "op": 6,
+      "status": 0,
+      "done_steps": 1,
+      "elapsed_ms": 0,
+      "min_us": 0,
+      "p50_us": 0,
+      "p95_us": 0,
+      "max_us": 0,
+      "die_c_x10": 0,
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        6
+      ]
+    },
+    "playback": {
+      "fwd_12x_100ms": {
+        "magic": 827083080,
+        "test_id": 446,
+        "op": 1,
+        "status": 0,
+        "done_steps": 12,
+        "elapsed_ms": 3353,
+        "min_us": 120081,
+        "p50_us": 131025,
+        "p95_us": 170939,
+        "max_us": 170939,
+        "die_c_x10": 558,
+        "aux": [
+          768,
+          1,
+          13,
+          12,
+          11799552
+        ]
+      },
+      "rev_12x_80ms": {
+        "magic": 827083080,
+        "test_id": 447,
+        "op": 1,
+        "status": 0,
+        "done_steps": 12,
+        "elapsed_ms": 1673,
+        "min_us": 73179,
+        "p50_us": 102226,
+        "p95_us": 150834,
+        "max_us": 150834,
+        "die_c_x10": 558,
+        "aux": [
+          768,
+          0,
+          12,
+          12,
+          11799552
+        ]
+      },
+      "retrec_6x_100ms": {
+        "magic": 827083080,
+        "test_id": 448,
+        "op": 1,
+        "status": 0,
+        "done_steps": 6,
+        "elapsed_ms": 1019,
+        "min_us": 90730,
+        "p50_us": 110927,
+        "p95_us": 121732,
+        "max_us": 121732,
+        "die_c_x10": 555,
+        "aux": [
+          768,
+          2,
+          6,
+          6,
+          11799552
+        ]
+      }
+    },
+    "telem_after_pb": {
+      "magic": 827083080,
+      "test_id": 449,
+      "op": 6,
+      "status": 0,
+      "done_steps": 1,
+      "elapsed_ms": 0,
+      "min_us": 0,
+      "p50_us": 0,
+      "p95_us": 0,
+      "max_us": 0,
+      "die_c_x10": 0,
+      "aux": [
+        0,
+        0,
+        0,
+        0,
+        27
+      ]
+    }
+  },
+  "final_stacks": {
+    "reccont_free": 1376,
+    "face_free": 1528,
+    "faults": 0,
+    "batt_soc_pct": 78,
+    "batt_temp_c": 26
+  }
+}
