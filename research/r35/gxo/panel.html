@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- R35 无线实验台，本机浏览器通过 PR #6 状态与队列 API 操作已配对的相机。 -->
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GFX100S · 无线实验台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111516;color:#edf1ee;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{margin:auto;max-width:980px;padding:5vh 4vw}header,footer,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}header{border-bottom:1px solid #3b4343;padding-bottom:16px}h1{font-size:27px;letter-spacing:-.4px;margin:0}h2{font-size:16px;margin:26px 0 10px}small,footer{font:13px/2 monospace;color:#98aaa8}#badge{color:#ffce80}.live{color:#70e0ba!important}#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1px;background:#313938;border:1px solid #313938;margin:22px 0}article{background:#1c2223;padding:14px}b{font:550 21px/1.65 monospace;display:block}button{color:#eef6f3;background:#283132;border:1px solid #43504e;padding:10px 16px;font:inherit;border-radius:6px;cursor:pointer}button:enabled:hover{background:#38554e}button:disabled{opacity:.45;cursor:default}button[data-name="photo"]{color:#ffce80}#result{padding:16px;background:#1c2223;white-space:pre-line;min-height:90px;border-left:3px solid #70e0ba}footer{margin-top:26px}#notice{color:#ffce80}#activity{font:13px/2 monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#lcd{width:min(100%,512px);aspect-ratio:4/3;object-fit:contain;display:block;margin:12px 0;background:#080b0c}#lcd[hidden]{display:none}#lcdState{color:#a7c7c0;font-size:14px}
+</style>
+<main>
+<header><div><small>GFX100S &nbsp; / &nbsp; R35 &nbsp; / &nbsp; GXO1 v3</small><h1>无线实验台</h1></div><span id="badge">正在读取状态</span></header>
+<div id="metrics"></div>
+<h2>背屏 · 256 × 192</h2>
+<section><button data-name="screen">取一帧</button><button data-name="focus">半按并截图</button>
+<label><input id="auto" type="checkbox"> 低频预览</label><span id="lcdState">等待取景</span></section>
+<img hidden id="lcd" alt="机身最近一次返回的背屏">
+<h2>相机操作</h2><section id="controls">
+<button data-name="half">半按 600 ms</button><button data-name="afon">AF-ON</button>
+<button data-name="menu">菜单</button><button data-name="back">返回</button>
+<button data-name="play">回放</button><button data-name="photo">拍一张照片</button>
+</section>
+<div id="nav" hidden>
+<h2>菜单与录像 · CI</h2>
+<section><button data-name="state">读菜单</button>
+<button data-name="left">←</button><button data-name="up">↑</button><button data-name="center">摇杆中心</button><button data-name="down">↓</button><button data-name="right">→</button>
+<button data-name="q">Q</button><button data-name="fn1">Fn1</button><button data-name="fn2">Fn2</button>
+<button data-name="rearLeft">后轮 −</button><button data-name="rearPress">按后轮</button><button data-name="rearRight">后轮 ＋</button>
+<button data-name="frontLeft">前轮 −</button><button data-name="frontPress">按前轮</button><button data-name="frontRight">前轮 ＋</button>
+<button data-name="record">录像 6 秒</button></section></div>
+<h2>镜头测量模块</h2><section><button data-name="measure-2">切换到峰值计时版</button><button data-name="measure-1">恢复基线版</button><button data-name="cancel">取消待发任务</button></section>
+<p id="notice"></p><h2>最近一次结果</h2><div id="result">等待相机回传</div>
+<h2>运行记录</h2><div id="activity"></div>
+<footer><span>仅本机控制 · RAM 双槽</span><span id="time"></span></footer>
+</main>
+<script>
+const token=location.hash.slice(1), $=id=>document.getElementById(id);
+history.replaceState(null,"","/");
+const cmds={screen:{op:4,arg0:0x3144434c},focus:{op:4,arg0:0x3144434c,arg1:600},half:{op:2,arg0:1,arg1:600,arg2:400},afon:{op:6,arg0:0x523335},menu:{op:5,arg0:0x523335},back:{op:5,arg0:0x523335,arg1:1},play:{op:1},photo:{op:3,arm_magic:0x53485554}};
+// 与机内固定动作表逐项对齐，录像为本机六秒场景。
+const navNames=["state","up","down","left","right","center","rearPress","rearLeft","rearRight","frontPress","frontLeft","frontRight","q","fn1","fn2","upRight","downRight","downLeft","upLeft","record"];
+navNames.forEach((n,i)=>cmds[n]={op:5,arg0:0x434933,arg1:i,arg2:n==="record"?6000:0});
+let selected=null;
+// 只请求同一回环服务，授权值保存在当前页的内存中。
+async function api(body){
+ if(!token)throw Error("请通过 gxo_hub.py panel 打开");
+ const r=await fetch(body?"/api/queue":"/api/status",{method:body?"POST":"GET",headers:{"X-OTA-Token":token,"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined});
+ const s=await r.json();if(!r.ok)throw Error(s.error);return s;
+}
+// 只显示当前开机、当前任务取得的背屏。CLI 采集的帧也会更新到面板。
+let previewJob=null, rendered="", currentUrl="", updating=false, posting=false;
+async function renderLCD(x,h){
+ const id=x.session+"/"+h.test_id;
+ if(id===rendered)return;
+ if(h.status){
+   $("lcdState").textContent="取帧失败 "+h.status;
+   $("auto").checked=false; $("lcd").hidden=true;
+ }else{
+   const resp=await fetch("/cli/screenshot/"+id+".png",{headers:{"X-OTA-Token":token}});
+   if(!resp.ok)throw Error("本轮图像已更新");
+   const url=URL.createObjectURL(await resp.blob());
+   $("lcd").src=url;$("lcd").hidden=false;
+   if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=url;
+   $("lcdState").textContent="任务 "+h.test_id+" · "+new Date(x.time*1000).toLocaleTimeString()+
+     (h.aux[1]?" · 半按 "+h.aux[1]+" ms · 状态 "+h.aux[0]+" · 行程 "+x.max_travel:"");
+ }
+ rendered=id;
+}
+// 由机身最后一次采样决定在线状态和可操作项。
+async function update(){
+ if(updating)return;
+ updating=true;
+ let active=false, pending=false, lcdOK=false, standby=false;
+ try{
+ const s=await api(), c=s.last_camera||{}, x=c.r35||{}, h=s.last_hil_result;
+ active=Date.now()/1000-x.time<15;pending=!!s.pending;
+ $("badge").textContent=active?(pending?"任务排队中":"相机在线"):"等待相机连接";
+ standby=x.movie===1;
+ $("nav").hidden=!["v0.35.3","v0.35.4","v0.35.5"].includes(c.build_tag);
+ $("time").textContent=x.time?new Date(x.time*1000).toLocaleString():"";
+ lcdOK=active&&["v0.35.2","v0.35.3","v0.35.4","v0.35.5"].includes(c.build_tag)&&x.ui===3&&!x.movie;
+ if(!active){$("lcd").hidden=true;$("auto").checked=false;previewJob=null;}
+ if(active&&h?.op===4&&h.test_id===x.test)await renderLCD(x,h);
+ if(previewJob && (h?.test_id===previewJob.id || Date.now()-previewJob.time>30000)){
+   if(h?.test_id!==previewJob.id){$("auto").checked=false;$("lcdState").textContent="取帧超时";}
+   previewJob=null;
+ }
+ if($("auto").checked&&lcdOK&&!pending&&!previewJob&&!posting&&!document.hidden&&!x.half){
+   const job=await api({action:"hil_test",...cmds.screen});
+   previewJob={id:job.pending.test_id,time:Date.now()};pending=true;
+ }
+ const vals=[["固件",c.build_tag],["界面状态",x.ui],["运行槽",c.active_slot?c.active_slot+" · 第 "+c.generation+" 代":"—"],["测量版本",x.measure_rev],["电池",x.battery!=null?x.battery+"%":"—"],["芯片温度",x.die_c_x10?x.die_c_x10/10+" °C":"—"],["镜头位置",x.position_raw],["主评分",x.score],["无线任务余栈",x.stack_free?x.stack_free+" B":"—"],["跳过日志",x.skipped!=null?x.skipped+" B":"—"]];
+ $("metrics").replaceChildren(...vals.map(([label,v])=>{let a=document.createElement("article"),n=document.createElement("small"),b=document.createElement("b");n.textContent=label;b.textContent=v??"—";a.append(n,b);return a;}));
+ if(h)$("result").textContent="任务 "+h.test_id+"　状态 "+h.status+"　完成 "+h.done_steps+" 次　用时 "+h.elapsed_ms+" ms"+([2,6].includes(h.op)?"\n首次移动 "+(h.aux[0]||"—")+" ms　最大行程 "+h.aux[1]+"　峰值评分 "+h.aux[2]+"　松手后行程 "+h.aux[3]:"");
+ if(h && selected?.id===h.test_id && h.op===5 && !h.status && navNames.includes(selected.name)){
+    $("result").textContent+=selected.name==="record"?
+      "\n开录 "+h.aux[0]+" ms · 已录 "+h.aux[1]+" ms · 停录 "+h.aux[2]+" ms":
+      "\n屏幕 "+h.aux[0]+" · 菜单 "+h.aux[1]+" · 当前索引 "+h.aux[2]+" · 共 "+h.aux[3]+" 项";
+ }
+ $("activity").textContent=s.history.slice(0,6).map(e=>e.utc.slice(11,19)+"  "+e.kind+"  "+e.detail).join("\n");
+ }catch(e){$("badge").textContent=e.message;$("auto").checked=false;}finally{updating=false;}
+ $("badge").className=active?"live":"";
+ document.querySelectorAll("button").forEach(b=>b.disabled=b.dataset.name==="cancel"?!pending:!active||pending||posting||(b.dataset.name==="record"&&!standby)||(standby&&["afon","half","play","photo","measure-1","measure-2"].includes(b.dataset.name))||(["screen","focus"].includes(b.dataset.name)&&!lcdOK));
+ $("auto").disabled=!lcdOK;
+}
+// 手动提交单项，执行状态由后续回报更新。
+document.querySelectorAll("button").forEach(b=>{b.disabled=true;b.onclick=async()=>{
+ const name=b.dataset.name;b.disabled=true;$("auto").checked=false;posting=true;
+ try{const reply=await api(cmds[name]?{action:"hil_test",...cmds[name]}:name==="cancel"?{action:name}:{action:"hotswap",release:name});
+ selected={name,id:reply.pending?.test_id};
+ $("notice").textContent=name==="cancel"?"待发任务已取消":"已提交，等待机身回报";}catch(e){$("notice").textContent=e.message;}finally{posting=false;}await update();
+}});
+$("auto").onchange=update; update();setInterval(update,1500);
+</script></html>

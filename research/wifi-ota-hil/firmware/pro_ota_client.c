@@ -2911,7 +2911,7 @@ OTA_NOINLINE static uint32_t ota_run_tick(void) {
         if (!desk && (st->poll_divider % 10u) == 0u) {
             (void)pro_ota_defer_file_io(st, io_buf, &k_hw_hal, 0u);
         }
-        return (gfx_pro_m1_is_burst_or_stack_busy && gfx_pro_m1_is_burst_or_stack_busy()) ? 1u : 0u;
+        return gfx_pro_m1_is_burst_or_stack_busy() ? 1u : 0u;
     }
 #endif
 #ifndef PRO_STILLS

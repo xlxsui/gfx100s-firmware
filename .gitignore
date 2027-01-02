@@ -20,3 +20,13 @@ FFINIT.BIN
 FFBOOT.BIN
 ffinit.bin
 ffboot.bin
+
+# GXO1 配对信息、会话与本地发布物
+pro_ota_secret.h
+/research/wifi-ota-hil/server/config.json
+/research/wifi-ota-hil/server/releases/
+/research/wifi-ota-hil/server/logs/
+*.key
+*.token
+*.pem
+/sd/r35/
