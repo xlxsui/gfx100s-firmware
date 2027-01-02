@@ -1,45 +1,107 @@
-# FUJIFILM GFX100S · R35 SD 扩展
+![GFX100S R35 · SD Extension](docs/images/r35/cover.png)
 
-**简体中文** · [English](README.en.md) · [下载构建工具 ZIP](https://github.com/xlxsui/gfx100s-firmware/archive/refs/heads/main.zip) · [版本记录](CHANGELOG.md)
+<p align="center">
+  <a href="https://github.com/xlxsui/gfx100s-firmware/archive/refs/heads/main.zip"><b>下载构建包 ↓ ZIP</b></a>　·　
+  <a href="#三步启动">三步启动</a>　·　
+  <a href="docs/R35.md">实测数据</a>　·　
+  <a href="CHANGELOG.md">更新记录</a>　·　
+  <a href="README.en.md">English</a>
+</p>
 
-适用于 **GFX100S 机身固件 2.13**。用原厂 DAT 在电脑生成两个启动文件，复制到 exFAT SD 卡。组合键开机运行扩展，普通开机回到原厂系统。
+## GFX100S 拍摄扩展　·　R35 集成测试版
 
-R35 集成测试版新增双引擎对焦、猫狗识别、四档实时裁切、触控 LUT 和 RGB 曲线。录像加入单次对焦修复，无线联机传图采用 P10。开发者工具单独收录在 [GXO1](research/wifi-ota-hil/)。
+在 **GFX100S 2.13** 上用 SD 卡启动。拍人像可以切换 XP4 和 AI 对焦，拍照片可以直接裁出 JPEG、保留全幅 RAW，拍视频可以录制最高 59.94p 的 4:3 Open Gate。普通开机回到原厂系统。
 
-## 拍摄功能
+| 对焦引擎 | AI 识别主体 | LUT 预览与强度 |
+|:---:|:---:|:---:|
+| ![XP4 增强与 AI 切换](docs/images/r35/engine.png) | ![人物与猫狗切换](docs/images/r35/subject.png) | ![照片 LUT 设置](docs/images/r35/lut.png) |
 
-| 功能 | 操作与效果 |
-|---|---|
-| 人脸与人眼 | 打开原厂脸部与眼睛识别，在 AF/MF 设置第 2 页的 AF ENGINE 选择 XP4 ENHANCED 或 AI NEURAL NET。开机默认 XP4，切换保存在本次会话。保留左眼、右眼及自动选择 |
-| AI 主体 | AI SUBJECT 选择 HUMAN 或 CAT / DOG。人物模式由 AI 找脸，再结合精细眼搜索复核眼位。连续稳定后减少 AI 复核次数 |
-| LiveCrop | 将 Fn 设为「景深预览」。照片 P/S/A/M、L 4:3、关闭 35mm 格式，短按循环切换全幅与 80M、60M、40M、24M 四档。取景实时放大，JPEG 与拍后回显跟随裁切，RAF 保留全幅 |
-| 胶片模拟 | 在图像质量设置或 Q 菜单选择 REALA ACE、FORTE CHROME。FC 使用项目拟合参数，本版放大了 Q 菜单图标 |
-| 自定义 3D LUT | 照片取景下滑选表，点击目录名切换分类。图像质量设置 → CUSTOM 3D LUT 可选仅预览或同时应用于 JPEG，并可调节强度 |
-| RGB 曲线 | 照片取景左滑，分通道编辑曲线。重新开机后需重新设置 |
-| Open Gate 4:3 | 视频设置 → 摄像模式 → OG。3840×2880 可选 29.97P、23.98P，3200×2400 可选 59.94P、50P |
-| 4K 高帧率 | 3840×2160 可选 59.94P、50P。S6 改善录像半按响应、合焦提示和松手后补焦，C4 改善部分 OG 待机焦位漂移 |
-| 无线传图 | 沿用机身无线联机和 CameraSync（相机同步）工作流。P10 根据发送进度调整传输窗口 |
-| HYB2 快启 | 从机身读取基础程序，SD 卡提供扩展差分。开发调试服务在拍摄版中关闭 |
+<sub>模拟器菜单截图，点击可查看大图。</sub>
 
 ## 三步启动
 
-1. [下载项目 ZIP](https://github.com/xlxsui/gfx100s-firmware/archive/refs/heads/main.zip) 并解压，安装 [Python 3.11 或更高版本](https://www.python.org/downloads/)。从[富士固件页](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx100s/)取得 **2.13**，放在项目的 `inputs/GXUP0004.DAT`。
-2. 在解压后的项目根目录打开终端。Windows 运行 `python scripts/build_r35.py`，macOS / Linux 运行 `python3 scripts/build_r35.py`。只用 Python 标准库，可离线构建。
-3. 备份卡内资料，把 **`sd/r35/FFINIT.BIN` 和 `sd/r35/FFBOOT.BIN`** 成对复制到 **exFAT 卡根目录**，原厂 DAT 留在电脑。关机插入卡槽 1，**向内按住后拨轮和 AF-ON，再开机**。进入取景后松手，在 AF/MF 第 2 页查看 AF ENGINE。等写卡结束后关机，普通开机即可退出。
+**01　准备原厂文件**
 
-### 试用 LUT
+解压上方构建包，安装 [Python 3.11 或更高版本](https://www.python.org/downloads/)。从[富士 GFX100S 固件页](https://www.fujifilm-x.com/global/support/download/firmware/cameras/gfx100s/)取得 **2.13**，将文件放到 `inputs/GXUP0004.DAT`。
 
-在项目根目录运行 `python scripts/example_luts.py`（macOS / Linux 用 `python3`），将生成的 `sd/r35/LT6` 文件夹复制到卡根目录。取景下滑选择 LT6 中的 MONO 或 WARM。先用 DISPLAY ONLY 预览，选 STILLS + DISPLAY 后再拍摄即可写入 JPEG。
+**02　在电脑上生成启动文件**
 
-也可自备 33 阶文本 LUT，使用简短英文文件名和 `.CUB` 后缀。LT1 至 LT5 显示品牌分类，LT6 起可放个人预设。公开包提供生成示例的脚本，内测卡上的 64 款第三方及拟合预设另行管理。
+在解压后的项目根目录打开终端，按系统运行一条命令。只用 Python 标准库，支持离线构建。
 
-## 测试与已知问题
+| Windows | macOS / Linux |
+|---|---|
+| `python scripts/build_r35.py` | `python3 scripts/build_r35.py` |
 
-- S6 视频 AF-S 五档远近双向切换实测 10/10 合焦。**OG 50P、59.94P 的 AF-C 仍可能失焦或半按无响应**。重要场景先试录并放大回看。
-- 裁切档复用构图辅助线设置。2× 标识为 24M，L 4:3 实际输出 5824×4368。AI 识别请开启脸眼检测并关闭影棚省电。
-- 请使用 exFAT。遇到启动或菜单问题请看 [SD 卡准备与恢复](docs/SD卡准备.md)。[提交反馈](https://github.com/xlxsui/gfx100s-firmware/issues)时写明版本、镜头、卡、拍摄模式、帧率、对焦设置及复现步骤。
+**03　复制到卡，组合键开机**
 
-[R35 操作与实测](docs/R35.md) · [开发源码](research/r35/) · [无线调试 PR #6](https://github.com/xlxsui/gfx100s-firmware/pull/6) · [上游与许可](UPSTREAM.md) · [R34 归档](docs/R34.md)
+备份卡内资料和机身设置。从 `sd/r35/` 将 **FFINIT.BIN** 和 **FFBOOT.BIN** 一起复制到 **exFAT 卡根目录**，DAT 留在电脑。关机插卡槽 1。
+
+> **向内按住 <kbd>后拨轮</kbd> ＋ <kbd>AF-ON</kbd>，再开机**。进入取景后松手。<br>
+> 打开 **AF/MF 设置 → 第 2 页**，看到 **AF ENGINE** 即已启动。<br>
+> 退出时等写卡结束后关机，再正常开机。
+
+[SD 卡准备与菜单恢复](docs/SD卡准备.md)　·　[旧版 R34 构建](docs/R34.md)
+
+## 拍照
+
+### 对焦　/　人物与宠物
+
+打开机身的脸部与眼睛识别，关闭影棚省电。在 **AF/MF 设置 → 第 2 页 → AF ENGINE** 切换引擎。
+
+| 拍摄对象 | 菜单选择 | 工作方式 |
+|---|---|---|
+| 日常人像 | **XP4 ENHANCED** | 每次开机默认。XP4 硬件检测配合 AF5 补搜 |
+| AI 人像 | **AI NEURAL NET** → **AI SUBJECT** → HUMAN | AI 找脸，再精细搜索眼位。跟踪稳定后减少复核次数 |
+| 猫狗 | **AI NEURAL NET** → **AI SUBJECT** → CAT / DOG | 切换到动物模型 |
+
+拍人像时，自动选眼、左眼和右眼优先仍由机身菜单控制。切换引擎或主体后会重新跟踪。
+
+### LiveCrop　/　取景时决定构图
+
+将 Fn 设为「景深预览」，选择照片 P/S/A/M、L 4:3，关闭 35mm 格式模式。每短按一次 <kbd>Fn</kbd> 切换一档。
+
+**全幅　→　80M　→　60M　→　40M　→　24M　→　全幅**
+
+用 **RAW + FINE** 拍一张，取景、回显和 JPEG 都按所选范围裁切，RAF 保留完整画面。裁切档位复用构图辅助线设置。2× 档显示 24M，实际输出 5824 × 4368。[查看各档尺寸](docs/R35.md#照片)
+
+### 色彩　/　胶片模拟、3D LUT 与曲线
+
+- **按 <kbd>Q</kbd>** 或进入图像质量设置，选择 REALA ACE 或 FORTE CHROME。FC 使用项目拟合参数，R35 放大了快捷菜单图标。
+- **照片取景下滑** 选择 LUT，点目录名切换分类。在「图像质量设置 → CUSTOM 3D LUT」调整强度。选 `DISPLAY ONLY` 仅预览，选 `STILLS + DISPLAY` 同时应用到 JPEG。
+- **照片取景左滑** 编辑 RGB 各通道曲线，重启后需重新设置。
+
+<details>
+<summary><b>试用 MONO 和 WARM，或导入自己的 LUT</b></summary>
+
+在项目根目录执行 `python scripts/example_luts.py`（macOS / Linux 用 `python3`）。将生成的 `sd/r35/LT6` 整个文件夹复制到卡根目录，下滑选择 LT6 中的 MONO 或 WARM。
+
+自备 LUT 使用 33 阶文本格式、简短英文文件名和 `.CUB` 后缀。LT1 至 LT5 显示品牌分类，LT6 起可放个人预设。构建包提供示例生成脚本，内测用的 64 款预设另行管理。
+
+</details>
+
+## 录像
+
+| 模式 | 分辨率 | 帧率 |
+|---|---:|---:|
+| Open Gate · 4:3 | 3840 × 2880 | 29.97p / 23.98p |
+| Open Gate · 4:3 | 3200 × 2400 | 59.94p / 50p |
+| UHD 4K · 16:9 | 3840 × 2160 | 59.94p / 50p |
+
+在 **视频设置 → 摄像模式 → OG** 选择 Open Gate。需要上下构图空间时选 4:3，需要直接交付横屏时选 16:9。
+
+**视频 AF-S**　S6 调整了半按响应、合焦提示和松手后补焦。五档远近双向实测 **10 次全部合焦，中位耗时 1.61 秒**。C4 改善了部分 OG 待机焦位漂移。[逐档测试记录](docs/R35.md#视频对焦)
+
+> **已知问题**　OG 50p / 59.94p 录像时，AF-C 仍可能失焦或半按无响应。重要场景请先试录并放大回看。
+
+## 无线传图与开发
+
+**传照片**　按机身无线联机方式连接 CameraSync（相机同步），先拍一张 JPEG 检查接收。P10 根据发送进度调整传输窗口。
+
+**开发调试**　HYB2 快启从机身读取基础程序，从 SD 卡加载差分。拍摄版默认关闭调试服务，开发者可单独使用 [GXO1 无线调试与遥测](research/wifi-ota-hil/)。
+
+[模块源码](research/r35/)　·　[无线调试 PR #6](https://github.com/xlxsui/gfx100s-firmware/pull/6)　·　[上游与许可](UPSTREAM.md)　·　[提交问题](https://github.com/xlxsui/gfx100s-firmware/issues)
+
+反馈时请附上版本、镜头、卡、拍摄模式、帧率、对焦设置和复现步骤。
 
 ## 社区致谢
 
